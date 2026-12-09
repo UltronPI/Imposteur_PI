@@ -1,6 +1,6 @@
 # Chasse à Ultron — jeu distribué MQTT
 
-TP R5.A.05 (IUT d'Annecy). Plusieurs Raspberry Pi jouent le rôle de capteurs de température et s'échangent des mesures via MQTT. L'un d'eux est Ultron, un imposteur qui envoie de fausses valeurs : les autres doivent le démasquer par un vote.
+Plusieurs Raspberry Pi jouent le rôle de capteurs de température et s'échangent des mesures via MQTT. L'un d'eux est Ultron, un imposteur qui envoie de fausses valeurs : les autres doivent le démasquer par un vote.
 
 ## Règles
 
@@ -86,7 +86,7 @@ python3 agent.py                          # 1. attendre "Running on http://..."
 BROKER=10.109.150.44 LAT=45.92 LON=6.87 python3 capteur.py   # 2. avec sa ville
 ```
 
-> ⚠️ Il faut lancer le capteur **après** que l'agent affiche « Running on ». Sinon le capteur ne trouve pas l'agent et s'appelle `raspberrypi-<fin de l'IP>`, puis il joue sans IA.
+> ***ATTENTION*** Il faut lancer le capteur **après** que l'agent affiche « Running on ». Sinon le capteur ne trouve pas l'agent et s'appelle `raspberrypi-<fin de l'IP>`, puis il joue sans IA.
 
 Les capteurs s'annoncent toutes les 2 secondes. Ils peuvent donc démarrer avant ou après le serveur. Le serveur envoie les rôles dès que `<nb_joueurs>` capteurs se sont annoncés.
 
